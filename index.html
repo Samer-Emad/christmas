@@ -270,17 +270,37 @@ function admin(note=''){
     li.append(el('span','',p.name),copy,del);ul.append(li);
   });
   app.append(ul,back());
+
+if(people.length === 0){
+  ul.append(el('li','','لا يوجد أشخاص لعرضهم.'));
+}
 }
 
+
 async function route(){
-  const h=location.hash.slice(1);app.replaceChildren();
-  if(h==='admin'){
-    admin();
-    if(cfg().token)try{people=(await readRepo()).list;if(location.hash==='#admin')admin()}catch(e){}
+  const h = location.hash.slice(1);
+  app.replaceChildren();
+
+  if(h === 'admin'){
+    admin('جاري تحميل الأشخاص...');
+
+    try {
+      const { list } = await readRepo();
+
+      if(location.hash === '#admin'){
+        people = list;
+        admin('تم تحميل الأشخاص بنجاح ✅');
+      }
+    } catch(e) {
+      if(location.hash === '#admin'){
+        admin('فشل تحميل الأشخاص من GitHub. كود الخطأ: ' + e.message);
+      }
+    }
     return;
   }
-  const p=people.find(x=>x.id===h);
-  p?gift(p):home();
+
+  const p = people.find(x => x.id === h);
+  p ? gift(p) : home();
 }
 addEventListener('hashchange',route);
 fetch('people.json?t='+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()})
