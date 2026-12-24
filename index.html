@@ -19,7 +19,12 @@ button{cursor:pointer;border:0;border-radius:10px;padding:10px 16px;background:v
 a{color:var(--gold)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:18px 10px;align-items:start;width:calc(100vw - 32px);margin-inline:calc(50% - 50vw + 16px)}
 .grid .gift{width:128px;justify-self:var(--side);margin-top:var(--y)}
-.grid .box{rotate:var(--r);scale:var(--z);margin-bottom:18px}
+.grid .box{rotate:var(--r);scale:var(--z);margin-top:58px;margin-bottom:18px}
+.grid{position:relative}
+.lights{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;direction:ltr}
+.lights path{fill:none;stroke:#3f8f5f;stroke-width:2}
+.lights circle{fill:var(--b);filter:drop-shadow(0 0 6px var(--b));animation:blink .8s ease-in-out infinite alternate}
+@keyframes blink{to{opacity:.2}}
 .grid .gift>div:last-child{background:#08152ee6;border-radius:8px;padding:4px 6px}
 .gift{background:none;color:var(--paper);padding:0;overflow-wrap:anywhere}
 .box{width:100px;height:82px;margin:22px auto 10px;position:relative;background:linear-gradient(90deg,transparent 42px,var(--gold) 42px 58px,transparent 58px),var(--c);border-radius:4px}
@@ -91,13 +96,37 @@ const store={get:k=>{try{return localStorage.getItem(k)||''}catch(e){return ''}}
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
 const linkOf=id=>location.href.split('#')[0]+'#'+id;
 
+function lights(){
+  const g=document.querySelector('.grid');if(!g)return;
+  g.querySelector('.lights')?.remove();
+  const make=t=>document.createElementNS('http://www.w3.org/2000/svg',t);
+  const svg=make('svg');svg.setAttribute('class','lights');
+  const cols=getComputedStyle(g).gridTemplateColumns.split(' ').length,base=g.getBoundingClientRect();
+  const pts=[...g.querySelectorAll('.gift')].filter(b=>b.style.display!=='none').map(b=>{const r=b.querySelector('.box').getBoundingClientRect();return [r.left+r.width/2-base.left,r.top-base.top-46]});
+  let n=0;
+  for(let i=0;i<pts.length;i+=cols){
+    const row=pts.slice(i,i+cols).sort((a,b)=>a[0]-b[0]);
+    const line=[[0,row[0][1]],...row,[base.width,row[row.length-1][1]]];
+    for(let j=1;j<line.length;j++){
+      const [x0,y0]=line[j-1],[x1,y1]=line[j],cx=(x0+x1)/2,cy=(y0+y1)/2+18;
+      const path=make('path');path.setAttribute('d',`M${x0} ${y0}Q${cx} ${cy} ${x1} ${y1}`);svg.append(path);
+      [.25,.5,.75].forEach(t=>{const c=make('circle'),u=1-t;
+        c.setAttribute('cx',u*u*x0+2*u*t*cx+t*t*x1);c.setAttribute('cy',u*u*y0+2*u*t*cy+t*t*y1+4);c.setAttribute('r',4);
+        c.style.setProperty('--b',['#ff5a5f','#ffd23f','#4fd1ff','#6ee57a'][n%4]);c.style.animationDelay=(n%4)*-.4+'s';n++;svg.append(c)});
+    }
+  }
+  g.append(svg);
+}
+addEventListener('resize',lights);
+document.fonts?.ready.then(lights);
+
 function home(){
   app.append(el('h1','',people.length?'دوّر على هديتك 🎄':'لسه مفيش هدايا 🎄'));
   const grid=el('div','grid');
   const norm=t=>t.toLowerCase().replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').trim();
   const q=el('input','search'),none=el('p','','مفيش هدية بالاسم ده، جرّب تكتب جزء منه');
   q.type='search';q.placeholder='🔍 دوّر على اسمك';q.setAttribute('aria-label','دوّر على اسمك');none.hidden=true;
-  q.oninput=()=>{let n=0;[...grid.children].forEach(b=>{const show=norm(b.textContent).includes(norm(q.value));b.style.display=show?'':'none';if(show)n++});none.hidden=n>0};
+  q.oninput=()=>{let n=0;grid.querySelectorAll('.gift').forEach(b=>{const show=norm(b.textContent).includes(norm(q.value));b.style.display=show?'':'none';if(show)n++});none.hidden=n>0;lights()};
   app.append(q,none);
   people.forEach((p,i)=>{
     const b=el('button','gift'),box=el('div','box');
@@ -111,6 +140,7 @@ function home(){
   });
   [...grid.children].sort(()=>Math.random()-.5).forEach(b=>grid.append(b));
   app.append(grid);
+  lights();
 }
 
 function gift(p){
