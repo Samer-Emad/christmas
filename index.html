@@ -131,35 +131,40 @@ function lights(){
     if(i%2===0)row.items.reverse();
   });
 
-  const drawPath=(a,b,straight=false)=>{
-    const path=make('path');
-    if(straight){
-      path.setAttribute('d',`M${a.x} ${a.y} L${b.x} ${b.y}`);
-    }else{
-      const cx=(a.x+b.x)/2,cy=(a.y+b.y)/2+14;
-      path.setAttribute('d',`M${a.x} ${a.y} Q${cx} ${cy} ${b.x} ${b.y}`);
-    }
-    svg.append(path);
+  const addBulb=(x,y,n)=>{
+    const c=make('circle');
+    c.setAttribute('cx',x);
+    c.setAttribute('cy',y);
+    c.setAttribute('r',4.5);
+    c.style.setProperty('--b',['#ff5a5f','#ffd23f','#4fd1ff','#6ee57a'][n%4]);
+    c.style.animationDelay=(n%4)*-.4+'s';
+    svg.append(c);
   };
 
+  const drawPath=(a,b)=>{
+    const cx=(a.x+b.x)/2,cy=(a.y+b.y)/2+14;
+    const path=make('path');
+    path.setAttribute('d',`M${a.x} ${a.y} Q${cx} ${cy} ${b.x} ${b.y}`);
+    svg.append(path);
+
+    // Several bulbs distributed evenly along each row's light string.
+    [.25,.5,.75].forEach((t,k)=>{
+      const u=1-t;
+      const x=u*u*a.x+2*u*t*cx+t*t*b.x;
+      const y=u*u*a.y+2*u*t*cy+t*t*b.y+4;
+      addBulb(x,y,bulbIndex++);
+    });
+  };
+
+  let bulbIndex=0;
+
   rows.forEach((row,i)=>{
+    // Each row has its own separate light string; do not connect rows.
     for(let j=1;j<row.items.length;j++)drawPath(row.items[j-1],row.items[j]);
-    if(i<rows.length-1){
-      const last=row.items[row.items.length-1];
-      const first=rows[i+1].items[0];
-      drawPath(last,first,true);
-    }
   });
 
-  gifts.forEach((p,i)=>{
-    const c=make('circle');
-    c.setAttribute('cx',p.x);
-    c.setAttribute('cy',p.y);
-    c.setAttribute('r',4.5);
-    c.style.setProperty('--b',['#ff5a5f','#ffd23f','#4fd1ff','#6ee57a'][i%4]);
-    c.style.animationDelay=(i%4)*-.4+'s';
-    svg.append(c);
-  });
+  // Keep a bulb aligned above every gift as well.
+  gifts.forEach((p,i)=>addBulb(p.x,p.y,i));
 
   g.append(svg);
 }
