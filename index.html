@@ -199,7 +199,7 @@ function gift(p){
   box.style.setProperty('--c',colors[people.indexOf(p)%colors.length]);
   box.append(el('i'));b.append(box,el('div','','دوس وافتح هديتك'));
   b.onclick=()=>{b.disabled=true;box.classList.add('opening');setTimeout(()=>{if(location.hash.slice(1)===p.id)envelope(p)},700)};
-  app.append(title,b,back());
+  app.append(title,b);
 }
 function back(){const a=el('a','','كل الهدايا');a.href='#';const w=el('p');w.style.marginTop='24px';w.append(a);return w}
 
