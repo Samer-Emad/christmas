@@ -214,7 +214,7 @@ function envelope(p){
   flip.onclick=()=>{s.style.scale='0 1';setTimeout(()=>{s.classList.toggle('flipped');s.style.scale='1 1'},250)};
   seal.onclick=()=>{flip.remove();card.style.visibility='visible';s.classList.add('open');hint.textContent='';setTimeout(()=>s.classList.add('out'),2300)};
   s.append(el('div','back'),card,pocket,el('div','flap'),seal,rear);
-  app.replaceChildren(s,hint,flip,back());
+  app.replaceChildren(s,hint,flip);
 }
 
 /* ---------- لوحة التحكم: رابط الموقع + #admin ---------- */
