@@ -105,27 +105,56 @@ function lights(){
   svg.setAttribute('class','lights');
 
   const base=g.getBoundingClientRect();
-  const pts=[...g.querySelectorAll('.gift')]
+  const gifts=[...g.querySelectorAll('.gift')]
     .filter(b=>b.style.display!=='none')
     .map(b=>{
       const r=b.querySelector('.box').getBoundingClientRect();
-      return [r.left+r.width/2-base.left, r.top-base.top-22];
+      const br=b.getBoundingClientRect();
+      return {
+        x:r.left+r.width/2-base.left,
+        y:r.top-base.top-22,
+        rowY:br.top-base.top
+      };
     });
 
-  // Connect the lights along the actual position of each gift.
-  for(let i=1;i<pts.length;i++){
-    const [x0,y0]=pts[i-1], [x1,y1]=pts[i];
-    const cx=(x0+x1)/2, cy=(y0+y1)/2+14;
-    const path=make('path');
-    path.setAttribute('d',`M${x0} ${y0} Q${cx} ${cy} ${x1} ${y1}`);
-    svg.append(path);
-  }
+  // Group gifts by their actual CSS grid row.
+  const rows=[];
+  gifts.sort((a,b)=>a.rowY-b.rowY).forEach(p=>{
+    let row=rows.find(r=>Math.abs(r.top-p.rowY)<90);
+    if(!row){row={top:p.rowY,items:[]};rows.push(row);}
+    row.items.push(p);
+  });
 
-  // Put one glowing bulb directly above each gift.
-  pts.forEach((pt,i)=>{
+  // Alternate the direction in each row, creating a left-right zigzag.
+  rows.forEach((row,i)=>{
+    row.items.sort((a,b)=>a.x-b.x);
+    if(i%2===0)row.items.reverse();
+  });
+
+  const drawPath=(a,b,straight=false)=>{
+    const path=make('path');
+    if(straight){
+      path.setAttribute('d',`M${a.x} ${a.y} L${b.x} ${b.y}`);
+    }else{
+      const cx=(a.x+b.x)/2,cy=(a.y+b.y)/2+14;
+      path.setAttribute('d',`M${a.x} ${a.y} Q${cx} ${cy} ${b.x} ${b.y}`);
+    }
+    svg.append(path);
+  };
+
+  rows.forEach((row,i)=>{
+    for(let j=1;j<row.items.length;j++)drawPath(row.items[j-1],row.items[j]);
+    if(i<rows.length-1){
+      const last=row.items[row.items.length-1];
+      const first=rows[i+1].items[0];
+      drawPath(last,first,true);
+    }
+  });
+
+  gifts.forEach((p,i)=>{
     const c=make('circle');
-    c.setAttribute('cx',pt[0]);
-    c.setAttribute('cy',pt[1]);
+    c.setAttribute('cx',p.x);
+    c.setAttribute('cy',p.y);
     c.setAttribute('r',4.5);
     c.style.setProperty('--b',['#ff5a5f','#ffd23f','#4fd1ff','#6ee57a'][i%4]);
     c.style.animationDelay=(i%4)*-.4+'s';
