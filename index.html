@@ -99,22 +99,39 @@ const linkOf=id=>location.href.split('#')[0]+'#'+id;
 function lights(){
   const g=document.querySelector('.grid');if(!g)return;
   g.querySelector('.lights')?.remove();
+
   const make=t=>document.createElementNS('http://www.w3.org/2000/svg',t);
-  const svg=make('svg');svg.setAttribute('class','lights');
-  const cols=getComputedStyle(g).gridTemplateColumns.split(' ').length,base=g.getBoundingClientRect();
-  const pts=[...g.querySelectorAll('.gift')].filter(b=>b.style.display!=='none').map(b=>{const r=b.querySelector('.box').getBoundingClientRect();return [r.left+r.width/2-base.left,r.top-base.top-46]});
-  let n=0;
-  for(let i=0;i<pts.length;i+=cols){
-    const row=pts.slice(i,i+cols).sort((a,b)=>a[0]-b[0]);
-    const line=[[0,row[0][1]],...row,[base.width,row[row.length-1][1]]];
-    for(let j=1;j<line.length;j++){
-      const [x0,y0]=line[j-1],[x1,y1]=line[j],cx=(x0+x1)/2,cy=(y0+y1)/2+18;
-      const path=make('path');path.setAttribute('d',`M${x0} ${y0}Q${cx} ${cy} ${x1} ${y1}`);svg.append(path);
-      [.25,.5,.75].forEach(t=>{const c=make('circle'),u=1-t;
-        c.setAttribute('cx',u*u*x0+2*u*t*cx+t*t*x1);c.setAttribute('cy',u*u*y0+2*u*t*cy+t*t*y1+4);c.setAttribute('r',4);
-        c.style.setProperty('--b',['#ff5a5f','#ffd23f','#4fd1ff','#6ee57a'][n%4]);c.style.animationDelay=(n%4)*-.4+'s';n++;svg.append(c)});
-    }
+  const svg=make('svg');
+  svg.setAttribute('class','lights');
+
+  const base=g.getBoundingClientRect();
+  const pts=[...g.querySelectorAll('.gift')]
+    .filter(b=>b.style.display!=='none')
+    .map(b=>{
+      const r=b.querySelector('.box').getBoundingClientRect();
+      return [r.left+r.width/2-base.left, r.top-base.top-22];
+    });
+
+  // Connect the lights along the actual position of each gift.
+  for(let i=1;i<pts.length;i++){
+    const [x0,y0]=pts[i-1], [x1,y1]=pts[i];
+    const cx=(x0+x1)/2, cy=(y0+y1)/2+14;
+    const path=make('path');
+    path.setAttribute('d',`M${x0} ${y0} Q${cx} ${cy} ${x1} ${y1}`);
+    svg.append(path);
   }
+
+  // Put one glowing bulb directly above each gift.
+  pts.forEach((pt,i)=>{
+    const c=make('circle');
+    c.setAttribute('cx',pt[0]);
+    c.setAttribute('cy',pt[1]);
+    c.setAttribute('r',4.5);
+    c.style.setProperty('--b',['#ff5a5f','#ffd23f','#4fd1ff','#6ee57a'][i%4]);
+    c.style.animationDelay=(i%4)*-.4+'s';
+    svg.append(c);
+  });
+
   g.append(svg);
 }
 addEventListener('resize',lights);
