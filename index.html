@@ -41,7 +41,7 @@ a{color:var(--gold)}
 .open .flap{transform:rotateX(180deg);z-index:1;transition-delay:.6s}
 .open .card{top:0;transition-delay:1.3s}
 .out .card{z-index:6;top:70px;height:auto;min-height:190px;max-height:330px;left:20px;right:20px}
-.out .back,.out .pocket,.out .flap{transform:translateY(120px);opacity:0}
+.out .back,.out .pocket,.out .flap{transform:translateY(120px);opacity:0;pointer-events:none}
 form{display:grid;gap:10px;max-width:420px;margin:0 auto 24px;text-align:right}
 input,textarea{width:100%;padding:10px;border-radius:8px;border:0;background:var(--paper);color:var(--ink)}
 li{list-style:none;display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin:10px}
@@ -82,6 +82,8 @@ main{z-index:1;padding-bottom:130px}
 const app=document.getElementById('app');
 const colors=['#c8313c','#1f6b52','#7a4fa3','#2f7fbf','#d9762b'];
 let people=[];
+/* الرسالة الثابتة لكل الكروت: عدّل الكلام اللي بين العلامتين */
+const MSG='كل سنة وأنت طيب 🎄\nميلاد المسيح يملا قلبك فرح وسلام، وسنة جديدة كلها بركة ✨';
 const store={get:k=>{try{return localStorage.getItem(k)||''}catch(e){return ''}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
 const linkOf=id=>location.href.split('#')[0]+'#'+id;
@@ -115,7 +117,7 @@ function back(){const a=el('a','','كل الهدايا');a.href='#';const w=el('
 
 function envelope(p){
   const s=el('div','stage'),card=el('div','card'),pocket=el('div','pocket'),seal=el('button','seal','🎅');
-  card.append(el('h2','','يا '+p.name),el('p','',p.msg));
+  card.append(el('h2','','يا '+p.name),el('p','',MSG));
   card.style.visibility='hidden';
   pocket.append(el('span','',p.name));
   seal.setAttribute('aria-label','شيل اللزقة');
@@ -161,16 +163,15 @@ function admin(note=''){
     i.oninput=()=>store.set(k,i.value.trim());f.append(i);
   });
   const name=el('input');name.placeholder='اسم الشخص';name.required=true;name.maxLength=30;
-  const msg=el('textarea');msg.placeholder='الرسالة';msg.required=true;msg.maxLength=220;msg.rows=3;
   const add=el('button','','ضيف الهدية'),status=el('p','',note);status.setAttribute('role','status');
-  f.append(name,msg,add,status);app.append(f);
+  f.append(name,add,status);app.append(f);
   const run=async(change,ok)=>{
     add.disabled=true;status.textContent='بيحفظ...';
     try{await save(change);admin(ok)}
     catch(e){status.textContent='محصلش حفظ (كود '+e.message+'). راجع اسم الحساب والـ repo والـ Token وإن ملف people.json مرفوع.';add.disabled=false}
   };
   f.onsubmit=e=>{e.preventDefault();
-    const p={id:Math.random().toString(36).slice(2,9),name:name.value.trim(),msg:msg.value.trim()};
+    const p={id:Math.random().toString(36).slice(2,9),name:name.value.trim()};
     run(list=>[...list,p],'اتضافت ✅ هتظهر للناس خلال دقيقة أو اتنين');
   };
   const ul=el('ul');
