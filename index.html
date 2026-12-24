@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>هدايا الكريسماس</title>
+<link href="https://fonts.googleapis.com/css2?family=Lemonada:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--night:#10294a;--red:#c8313c;--paper:#fff8ee;--gold:#f2b84b;--pine:#1f6b52;--ink:#23202a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Lemonada,cursive;background:var(--night);color:var(--paper);min-height:100vh;text-align:center;padding:28px 16px;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:-200px 0 0;pointer-events:none;opacity:.6;background-image:radial-gradient(2px 2px at 30px 40px,#fff 99%,transparent),radial-gradient(3px 3px at 130px 120px,#fff 99%,transparent);background-size:170px 200px;animation:snow 9s linear infinite}
+@keyframes snow{to{transform:translateY(200px)}}
+main{position:relative;max-width:760px;margin:auto}
+h1{font-size:1.7rem;margin-bottom:28px}
+button,input,textarea{font:inherit}
+button{cursor:pointer;border:0;border-radius:10px;padding:10px 16px;background:var(--gold);color:var(--ink)}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+a{color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:26px 16px}
+.gift{background:none;color:var(--paper);padding:0;overflow-wrap:anywhere}
+.box{width:100px;height:82px;margin:22px auto 10px;position:relative;background:linear-gradient(90deg,transparent 42px,var(--gold) 42px 58px,transparent 58px),var(--c);border-radius:4px}
+.box i{position:absolute;top:-16px;left:-7px;right:-7px;height:22px;border-radius:4px;background:linear-gradient(90deg,transparent 49px,var(--gold) 49px 65px,transparent 65px),var(--c);filter:brightness(1.15);transition:.5s}
+.box i::before{content:"🎀";position:absolute;top:-24px;left:40px;font-style:normal;font-size:1.4rem}
+.gift:hover .box{transform:rotate(-4deg)}
+.big{transform:scale(1.7);margin:100px auto 60px}
+.opening i{transform:translateY(-90px) rotate(-30deg);opacity:0}
+.stage{position:relative;width:min(340px,100%);height:420px;margin:auto;perspective:900px}
+.stage div,.seal{position:absolute}
+.back,.pocket,.flap{left:0;right:0;top:170px;height:220px;transition:transform .7s,opacity .7s}
+.back{background:#8f1f2a;border-radius:10px}
+.pocket{background:var(--red);z-index:3;border-radius:0 0 10px 10px;clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%)}
+.pocket span{position:absolute;bottom:18px;left:10px;right:10px;font-size:1.3rem;overflow-wrap:anywhere}
+.flap{z-index:4;height:125px;background:#dc4550;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top}
+.seal{z-index:5;top:262px;left:calc(50% - 38px);width:76px;height:76px;border-radius:50%;background:var(--gold);font-size:2rem;box-shadow:0 0 0 5px #fff6 inset;animation:pulse 1.4s infinite alternate}
+@keyframes pulse{to{scale:1.1}}
+.card{z-index:2;top:185px;left:16px;right:16px;height:190px;background:var(--paper);color:var(--ink);border:6px double var(--pine);border-radius:8px;padding:18px;overflow:auto;transition:all .8s}
+.card h2{color:var(--red);font-size:1.4rem;margin:8px 0 14px;overflow-wrap:anywhere}
+.card p{font-size:.95rem;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere}
+.open .seal{animation:none;transform:translate(120px,-60px) rotate(80deg) rotateY(60deg) scale(1.3);opacity:0;transition:.8s;pointer-events:none}
+.open .flap{transform:rotateX(180deg);z-index:1;transition-delay:.6s}
+.open .card{top:0;transition-delay:1.3s}
+.out .card{z-index:6;top:70px;height:auto;min-height:190px;max-height:330px;left:20px;right:20px}
+.out .back,.out .pocket,.out .flap{transform:translateY(120px);opacity:0}
+form{display:grid;gap:10px;max-width:420px;margin:0 auto 24px;text-align:right}
+input,textarea{width:100%;padding:10px;border-radius:8px;border:0;background:var(--paper);color:var(--ink)}
+li{list-style:none;display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin:10px}
+body{background:linear-gradient(#08152e,#163a66 70%,#2b5a85) fixed}
+.scene{position:fixed;inset:0;pointer-events:none;overflow:hidden;direction:ltr}
+.scene span{position:absolute;line-height:1;white-space:nowrap}
+.scene .moon{top:24px;left:8%;width:60px;height:60px;border-radius:50%;background:#fdf0c4;box-shadow:0 0 45px 12px #fdf0c466}
+.scene .sleigh{top:7%;left:0;font-size:2rem;animation:fly 16s linear infinite}
+@keyframes fly{from{transform:translate(110vw,30px)}50%{transform:translate(45vw,-10px)}to{transform:translate(-260px,30px)}}
+.hill{position:absolute;bottom:-90px;width:80%;height:170px;border-radius:50%;background:#e8f1fb}
+.scene .deco{bottom:34px;font-size:3.2rem}
+.scene .santa{animation:wave 1.6s ease-in-out infinite alternate;transform-origin:bottom}
+@keyframes wave{from{rotate:-7deg}to{rotate:7deg}}
+main{z-index:1;padding-bottom:130px}
+.search{max-width:360px;margin:0 auto 10px;text-align:center}
+.stage{transition:scale .25s}
+.stage .rear{display:none;left:0;right:0;top:170px;height:220px;z-index:7;color:var(--ink);border:10px solid transparent;border-radius:12px;background:linear-gradient(var(--paper),#f6e7c8) padding-box,repeating-linear-gradient(45deg,var(--red) 0 12px,#fff 12px 18px,var(--pine) 18px 30px,#fff 30px 36px) border-box;box-shadow:0 14px 30px #0007}
+.rear .from,.rear .stamp,.rear .mark,.rear .to,.rear .note{position:absolute}
+.rear .from{top:10px;right:12px;font-size:.7rem;line-height:1.8;text-align:right;white-space:pre}
+.rear .stamp{top:10px;left:10px;width:58px;height:68px;font-size:2.2rem;line-height:60px;background:var(--pine);border:4px dotted var(--paper);rotate:-6deg}
+.rear .mark{top:14px;left:82px;width:60px;height:60px;border-radius:50%;border:3px double var(--red);color:var(--red);font-size:.55rem;line-height:54px;rotate:14deg;opacity:.8}
+.rear .to{top:100px;left:8px;right:8px;max-height:64px;overflow:hidden;font-size:1.5rem;font-weight:700;color:var(--red);overflow-wrap:anywhere;border-bottom:2px dashed var(--gold)}
+.rear .note{bottom:6px;left:0;right:0;font-size:.7rem;color:var(--pine)}
+.flipped .rear{display:block}
+.flipped .seal{visibility:hidden}
+@media(prefers-reduced-motion:reduce){*,body::before{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}}
+</style>
+</head>
+<body>
+<div class="scene" aria-hidden="true">
+<span class="moon"></span><span class="sleigh">🦌🦌🦌🛷🎅</span>
+<div class="hill" style="left:-20%"></div><div class="hill" style="right:-20%"></div>
+<span class="deco" style="left:3%">🎄</span><span class="deco" style="left:20%">⛄</span>
+<span class="deco santa" style="right:4%">🎅</span><span class="deco" style="right:22%">🎄</span>
+</div>
+<main id="app"></main>
+<script>
+const app=document.getElementById('app');
+const colors=['#c8313c','#1f6b52','#7a4fa3','#2f7fbf','#d9762b'];
+let people=[];
+const store={get:k=>{try{return localStorage.getItem(k)||''}catch(e){return ''}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+const linkOf=id=>location.href.split('#')[0]+'#'+id;
+
+function home(){
+  app.append(el('h1','',people.length?'دوّر على هديتك 🎄':'لسه مفيش هدايا 🎄'));
+  const grid=el('div','grid');
+  const norm=t=>t.toLowerCase().replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').trim();
+  const q=el('input','search'),none=el('p','','مفيش هدية بالاسم ده، جرّب تكتب جزء منه');
+  q.type='search';q.placeholder='🔍 دوّر على اسمك';q.setAttribute('aria-label','دوّر على اسمك');none.hidden=true;
+  q.oninput=()=>{let n=0;[...grid.children].forEach(b=>{const show=norm(b.textContent).includes(norm(q.value));b.style.display=show?'':'none';if(show)n++});none.hidden=n>0};
+  if(people.length)app.append(q,none);
+  people.forEach((p,i)=>{
+    const b=el('button','gift'),box=el('div','box');
+    box.style.setProperty('--c',colors[i%colors.length]);
+    box.append(el('i'));b.append(box,el('div','',p.name));
+    b.onclick=()=>location.hash=p.id;
+    grid.append(b);
+  });
+  app.append(grid);
+}
+
+function gift(p){
+  const title=el('h1','','هدية '+p.name),b=el('button','gift'),box=el('div','box big');
+  box.style.setProperty('--c',colors[people.indexOf(p)%colors.length]);
+  box.append(el('i'));b.append(box,el('div','','دوس وافتح هديتك'));
+  b.onclick=()=>{b.disabled=true;box.classList.add('opening');setTimeout(()=>{if(location.hash.slice(1)===p.id)envelope(p)},700)};
+  app.append(title,b,back());
+}
+function back(){const a=el('a','','كل الهدايا');a.href='#';const w=el('p');w.style.marginTop='24px';w.append(a);return w}
+
+function envelope(p){
+  const s=el('div','stage'),card=el('div','card'),pocket=el('div','pocket'),seal=el('button','seal','🎅');
+  card.append(el('h2','','يا '+p.name),el('p','',p.msg));
+  card.style.visibility='hidden';
+  pocket.append(el('span','',p.name));
+  seal.setAttribute('aria-label','شيل اللزقة');
+  const hint=el('p','','شيل اللزقة 👆');
+  const rear=el('div','rear'),flip=el('button','','اقلب الظرف 🔄');
+  rear.append(el('span','from','من: بابا نويل 🎅\nالقطب الشمالي ❄️'),el('span','stamp','🦌'),el('span','mark','٢٥ ديسمبر'),el('div','to','إلى: '+p.name),el('span','note','🎄 خدمة مارمينا ثانوي وجامعيين 🎄'));
+  flip.onclick=()=>{s.style.scale='0 1';setTimeout(()=>{s.classList.toggle('flipped');s.style.scale='1 1'},250)};
+  seal.onclick=()=>{flip.remove();card.style.visibility='visible';s.classList.add('open');hint.textContent='';setTimeout(()=>s.classList.add('out'),2300)};
+  s.append(el('div','back'),card,pocket,el('div','flap'),seal,rear);
+  app.replaceChildren(s,hint,flip,back());
+}
+
+/* ---------- لوحة التحكم: رابط الموقع + #admin ---------- */
+const guessOwner=location.hostname.endsWith('.github.io')?location.hostname.split('.')[0]:'';
+const firstDir=location.pathname.split('/')[1]||'';
+const guessRepo=guessOwner?(firstDir&&!firstDir.includes('.')?firstDir:location.hostname):'';
+const cfg=()=>({owner:store.get('owner')||guessOwner,repo:store.get('repo')||guessRepo,token:store.get('token')});
+
+async function gh(method,body){
+  const c=cfg();
+  const r=await fetch(`https://api.github.com/repos/${c.owner}/${c.repo}/contents/people.json`,{method,cache:'no-store',headers:{Authorization:'Bearer '+c.token,Accept:'application/vnd.github+json'},body:body&&JSON.stringify(body)});
+  if(!r.ok)throw new Error(r.status);
+  return r.json();
+}
+async function readRepo(){
+  const f=await gh('GET');
+  const bytes=Uint8Array.from(atob(f.content.replace(/\s/g,'')),x=>x.charCodeAt(0));
+  return {sha:f.sha,list:JSON.parse(new TextDecoder().decode(bytes))};
+}
+async function save(change){
+  const {sha,list}=await readRepo();
+  const next=change(list);
+  let bin='';new TextEncoder().encode(JSON.stringify(next,null,2)).forEach(x=>bin+=String.fromCharCode(x));
+  await gh('PUT',{message:'update people',content:btoa(bin),sha});
+  people=next;
+}
+
+function admin(note=''){
+  app.replaceChildren(el('h1','','ضيف ناس 🎁'));
+  const f=el('form'),c=cfg(),inputs={};
+  [['owner','اسم حسابك على GitHub'],['repo','اسم الـ repository'],['token','الـ Token']].forEach(([k,l])=>{
+    const i=el('input');i.placeholder=l;i.setAttribute('aria-label',l);i.value=c[k];i.dir='ltr';if(k==='token')i.type='password';
+    i.oninput=()=>store.set(k,i.value.trim());f.append(i);
+  });
+  const name=el('input');name.placeholder='اسم الشخص';name.required=true;name.maxLength=30;
+  const msg=el('textarea');msg.placeholder='الرسالة';msg.required=true;msg.maxLength=220;msg.rows=3;
+  const add=el('button','','ضيف الهدية'),status=el('p','',note);status.setAttribute('role','status');
+  f.append(name,msg,add,status);app.append(f);
+  const run=async(change,ok)=>{
+    add.disabled=true;status.textContent='بيحفظ...';
+    try{await save(change);admin(ok)}
+    catch(e){status.textContent='محصلش حفظ (كود '+e.message+'). راجع اسم الحساب والـ repo والـ Token وإن ملف people.json مرفوع.';add.disabled=false}
+  };
+  f.onsubmit=e=>{e.preventDefault();
+    const p={id:Math.random().toString(36).slice(2,9),name:name.value.trim(),msg:msg.value.trim()};
+    run(list=>[...list,p],'اتضافت ✅ هتظهر للناس خلال دقيقة أو اتنين');
+  };
+  const ul=el('ul');
+  people.forEach(p=>{
+    const li=el('li'),copy=el('button','','انسخ اللينك'),del=el('button','','امسح');
+    copy.onclick=()=>navigator.clipboard.writeText(linkOf(p.id)).then(()=>copy.textContent='اتنسخ ✅',()=>status.textContent=linkOf(p.id));
+    let sure=false;
+    del.onclick=()=>{if(!sure){sure=true;del.textContent='متأكد؟';return}run(list=>list.filter(x=>x.id!==p.id),'اتمسحت')};
+    li.append(el('span','',p.name),copy,del);ul.append(li);
+  });
+  app.append(ul,back());
+}
+
+async function route(){
+  const h=location.hash.slice(1);app.replaceChildren();
+  if(h==='admin'){
+    admin();
+    if(cfg().token)try{people=(await readRepo()).list;if(location.hash==='#admin')admin()}catch(e){}
+    return;
+  }
+  const p=people.find(x=>x.id===h);
+  p?gift(p):home();
+}
+addEventListener('hashchange',route);
+fetch('people.json?t='+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()})
+  .then(d=>people=d)
+  .catch(()=>people=[{id:'demo',name:'تجربة',msg:'كل سنة وأنت طيب 🎄\nدي هدية تجريبية.'}])
+  .finally(route);
+</script>
+</body>
+</html>
