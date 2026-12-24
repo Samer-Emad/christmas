@@ -210,7 +210,7 @@ function envelope(p){
   seal.setAttribute('aria-label','شيل اللزقة');
   const hint=el('p','','شيل اللزقة 👆');
   const rear=el('div','rear'),flip=el('button','','اقلب الظرف 🔄');
-  rear.append(el('span','from','من: بابا نويل 🎅\nالقطب الشمالي ❄️'),el('span','stamp','🦌'),el('span','mark','٢٥ ديسمبر'),el('div','to','إلى: '+p.name),el('span','note','🎄 خدمة مارمينا ثانوي وجامعيين 🎄'));
+  rear.append(el('span','from','من: بابا نويل 🎅'),el('span','stamp','🦌'),el('span','mark','٢٥ ديسمبر'),el('div','to','إلى: '+p.name),el('span','note','🎄 خدمة مارمينا ثانوي وجامعيين 🎄'));
   flip.onclick=()=>{s.style.scale='0 1';setTimeout(()=>{s.classList.toggle('flipped');s.style.scale='1 1'},250)};
   seal.onclick=()=>{flip.remove();card.style.visibility='visible';s.classList.add('open');hint.textContent='';setTimeout(()=>s.classList.add('out'),2300)};
   s.append(el('div','back'),card,pocket,el('div','flap'),seal,rear);
