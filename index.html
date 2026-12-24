@@ -199,9 +199,9 @@ function gift(p){
   box.style.setProperty('--c',colors[people.indexOf(p)%colors.length]);
   box.append(el('i'));b.append(box,el('div','','دوس وافتح هديتك'));
   b.onclick=()=>{b.disabled=true;box.classList.add('opening');setTimeout(()=>{if(location.hash.slice(1)===p.id)envelope(p)},700)};
-  app.append(title,b,back());
+  app.append(title,b);
 }
-function back(){const a=el('a','','كل الهدايا');a.href='#';const w=el('p');w.style.marginTop='24px';w.append(a);return w}
+/*function back(){const a=el('a','','كل الهدايا');a.href='#';const w=el('p');w.style.marginTop='24px';w.append(a);return w}*/
 
 function envelope(p){
   const s=el('div','stage'),card=el('div','card'),pocket=el('div','pocket'),seal=el('button','seal','🎅');
@@ -215,7 +215,7 @@ function envelope(p){
   flip.onclick=()=>{s.style.scale='0 1';setTimeout(()=>{s.classList.toggle('flipped');s.style.scale='1 1'},250)};
   seal.onclick=()=>{flip.remove();card.style.visibility='visible';s.classList.add('open');hint.textContent='';setTimeout(()=>s.classList.add('out'),2300)};
   s.append(el('div','back'),card,pocket,el('div','flap'),seal,rear);
-  app.replaceChildren(s,hint,flip,back());
+  app.replaceChildren(s,hint,flip);
 }
 
 /* ---------- لوحة التحكم: رابط الموقع + #admin ---------- */
